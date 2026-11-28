@@ -3,7 +3,7 @@ using Pgvector;
 
 namespace Business.Entities;
 
-public class KnowledgeChunk
+public class KnowledgeChunk : BaseEntity
 {
     public Guid Id { get; set; }
 

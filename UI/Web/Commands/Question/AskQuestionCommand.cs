@@ -1,4 +1,7 @@
 ﻿using System.Text.Json;
+using Business.Entities;
+using Business.Interfaces;
+using Data.Services;
 using Microsoft.Web.WebView2.WinForms;
 using UI.Web.Contract;
 
@@ -10,11 +13,24 @@ public class AskQuestionCommand : IAsyncWebCommand
     
     public async Task ExecuteAsync(JsonElement? data, WebView2? webView)
     {
-        var id = data?.GetProperty("id").GetString();
+        bool isNewQuestion = !Guid.TryParse(
+            data?.GetProperty("id").GetString(),
+            out Guid id
+        );
         
-        bool isNewQuestion = id == null;
+        IConversationService conversationService = new ConversationService();
+
+        Conversation? conversation;
         
-        
+        if (isNewQuestion)
+        {
+            conversation = new Conversation()
+            {
+                
+            };
+        }
+
+
 
     }
 }

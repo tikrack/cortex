@@ -2,7 +2,7 @@
 
 namespace Business.Entities;
 
-public class Message
+public class Message : BaseEntity
 {
     public Guid Id { get; set; }
 
@@ -12,6 +12,4 @@ public class Message
     public MessageRole Role { get; set; }
 
     public string Content { get; set; } = string.Empty;
-
-    public DateTime CreatedAt { get; set; }
 }

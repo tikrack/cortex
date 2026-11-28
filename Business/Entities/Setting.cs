@@ -2,7 +2,7 @@
 
 namespace Business.Entities;
 
-public class Setting : BaseEntity
+public class Setting
 {
     public Guid Id { get; set; }
 
