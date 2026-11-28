@@ -12,7 +12,7 @@ public class KnowledgeService : IKnowledgeService
     {
         var db = new CortexDbContext();
         
-        return db.Knowledges
+        return db.Knowledge
             .Include(x => x.Chunks)
             .AsNoTracking()
             .ToList();
@@ -22,7 +22,7 @@ public class KnowledgeService : IKnowledgeService
     {
         var db = new CortexDbContext();
 
-        await db.Knowledges.AddAsync(knowledge);
+        await db.Knowledge.AddAsync(knowledge);
         
         await db.SaveChangesAsync();
     }
@@ -31,9 +31,9 @@ public class KnowledgeService : IKnowledgeService
     {
         var db = new CortexDbContext();
 
-        var knowledge = await db.Knowledges.SingleAsync(x => x.Id == id);
+        var knowledge = await db.Knowledge.SingleAsync(x => x.Id == id);
 
-        db.Knowledges.Remove(knowledge);
+        db.Knowledge.Remove(knowledge);
         
         await db.SaveChangesAsync();
     }
@@ -42,7 +42,7 @@ public class KnowledgeService : IKnowledgeService
     {
         var db = new CortexDbContext();
         
-        await db.Knowledges.ExecuteUpdateAsync(setters =>
+        await db.Knowledge.ExecuteUpdateAsync(setters =>
         {
             setters.SetProperty(b => b.Status, status);
         });

@@ -9,8 +9,10 @@ namespace Data.Context;
 public class CortexDbContext : DbContext
 {
     public DbSet<Setting> Settings => Set<Setting>();
-    public DbSet<Knowledge> Knowledges => Set<Knowledge>();
+    public DbSet<Knowledge> Knowledge => Set<Knowledge>();
     public DbSet<KnowledgeChunk> KnowledgeChunks => Set<KnowledgeChunk>();
+    public DbSet<Conversation> Conversations => Set<Conversation>();
+    public DbSet<Message> Messages => Set<Message>();
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
