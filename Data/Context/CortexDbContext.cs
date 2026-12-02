@@ -40,4 +40,38 @@ public class CortexDbContext : DbContext
         modelBuilder.ApplyConfiguration(new KnowledgeConfiguration());
         modelBuilder.ApplyConfiguration(new KnowledgeChunkConfiguration());
     }
+    
+    public override int SaveChanges()
+    {
+        FillUpdateAndCreate();
+        return base.SaveChanges();
+    }
+
+    public override Task<int> SaveChangesAsync(
+        CancellationToken cancellationToken = default)
+    {
+        FillUpdateAndCreate();
+        return base.SaveChangesAsync(cancellationToken);
+    }
+
+    private void FillUpdateAndCreate()
+    {
+        var entries = ChangeTracker.Entries<BaseEntity>();
+
+        foreach (var entry in entries)
+        {
+            if (entry.State == EntityState.Added)
+            {
+                var dateTime = DateTime.UtcNow;
+                entry.Entity.CreatedAt = dateTime;
+                entry.Entity.UpdatedAt = dateTime;
+            }
+            else if (entry.State == EntityState.Modified)
+            {
+                entry.Entity.UpdatedAt = DateTime.UtcNow;
+
+                entry.Property(x => x.CreatedAt).IsModified = false;
+            }
+        }
+    }
 }
