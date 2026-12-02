@@ -5,8 +5,6 @@ namespace Business.Entities;
 
 public class KnowledgeChunk : BaseEntity
 {
-    public Guid Id { get; set; }
-
     public Guid KnowledgeId { get; set; }
     [JsonIgnore]
     public Knowledge Knowledge { get; set; }

@@ -4,8 +4,6 @@ namespace Business.Entities;
 
 public class Message : BaseEntity
 {
-    public Guid Id { get; set; }
-
     public Guid ConversationId { get; set; }
     public Conversation Conversation { get; set; } = null!;
 

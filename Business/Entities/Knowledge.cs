@@ -4,8 +4,6 @@ namespace Business.Entities;
 
 public class Knowledge : BaseEntity
 {
-    public Guid Id { get; set; }
-
     public string Name { get; set; }
     public string Value { get; set; }
 
